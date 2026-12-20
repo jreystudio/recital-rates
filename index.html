@@ -316,6 +316,15 @@ footer {
   .rate-card .rate-price.custom { font-size: 12px; }
   .rate-card h3 { font-size: 15px; }
 }
+
+.booking-period { display:flex; gap:4px; padding:4px; background:#EAE7E1; border-radius:4px; margin-top:16px; }
+.booking-period button { flex:1; min-width:0; border:0; border-radius:3px; background:transparent; color:var(--body); font:600 14px 'DM Sans',Arial,sans-serif; padding:12px 4px; cursor:pointer; }
+.booking-period button[aria-pressed="true"] { background:var(--heading); color:white; }
+.booking-period button:focus-visible { outline:2px solid #777; outline-offset:2px; }
+.booking-description { text-align:center; margin:14px 0 0; }
+.booking-description strong { display:block; color:var(--heading); }
+.booking-description span { font-size:13px; color:var(--muted); }
+.rate-price del { display:block; font-size:13px; font-weight:400; color:var(--muted); letter-spacing:0; margin-bottom:4px; }
 </style>
 </head>
 
@@ -353,23 +362,31 @@ footer {
 <div class="eyebrow">01 / Packages</div>
 <h2>Photo Coverage</h2>
 <p>Choose your preferred package based on the total number of camps you wish to have covered.</p>
+<p>Select your booking period to view applicable rates.</p>
+<div class="booking-period" role="group" aria-label="Booking period">
+<button type="button" data-period="early" aria-pressed="true">Early Bird</button>
+<button type="button" data-period="advance" aria-pressed="false">Advance</button>
+<button type="button" data-period="regular" aria-pressed="false">Regular</button>
+</div>
+<p class="booking-description" aria-live="polite"><strong id="period-label">More than 1 week before the recital</strong><span id="period-savings">Save ₱1,000 on any listed package</span></p>
 <div class="rate-grid">
-<div class="rate-card"><div class="rate-details"><h3>1–2 Camps</h3><p>35–50 edited photos</p></div><div class="rate-price">₱2,000</div></div>
-<div class="rate-card"><div class="rate-details"><h3>3 Camps</h3><p>60–75 edited photos</p></div><div class="rate-price">₱3,000</div></div>
-<div class="rate-card"><div class="rate-details"><h3>4 Camps</h3><p>85–100 edited photos</p></div><div class="rate-price">₱4,000</div></div>
-<div class="rate-card"><div class="rate-details"><h3>5 Camps</h3><p>110–125 edited photos</p></div><div class="rate-price">₱5,000</div></div>
+<div class="rate-card"><div class="rate-details"><h3>1–2 Camps</h3><p>35–50 edited photos</p></div><div class="rate-price" data-base="2000"><del>₱3,000</del><span>₱2,000</span></div></div>
+<div class="rate-card"><div class="rate-details"><h3>3 Camps</h3><p>60–75 edited photos</p></div><div class="rate-price" data-base="3000"><del>₱4,000</del><span>₱3,000</span></div></div>
+<div class="rate-card"><div class="rate-details"><h3>4 Camps</h3><p>85–100 edited photos</p></div><div class="rate-price" data-base="4000"><del>₱5,000</del><span>₱4,000</span></div></div>
+<div class="rate-card"><div class="rate-details"><h3>5 Camps</h3><p>110–125 edited photos</p></div><div class="rate-price" data-base="5000"><del>₱6,000</del><span>₱5,000</span></div></div>
 <div class="rate-card"><div class="rate-details"><h3>6 or More Camps</h3></div><div class="rate-price custom">Custom quotation</div></div>
 </div>
 <p class="rate-note">Rates are per dancer. Photo counts are total per selected package, not per camp.</p>
+<p class="rate-note">Applicable rates are based on the date of booking confirmation and reservation payment, counted in calendar days. All bookings are subject to slot availability.</p>
 </section>
 <section id="additional-photos">
 <div class="eyebrow">02 / Add-Ons</div>
 <h2>Additional Photo Packages</h2>
 <p>Request more edited photos on top of your selected coverage package.</p>
 <div class="rate-grid">
-<div class="rate-card"><div class="rate-details"><h3>25 Additional Photos</h3></div><div class="rate-price">₱800</div></div>
-<div class="rate-card"><div class="rate-details"><h3>50 Additional Photos</h3></div><div class="rate-price">₱1,500</div></div>
-<div class="rate-card"><div class="rate-details"><h3>100 Additional Photos</h3></div><div class="rate-price">₱3,000</div></div>
+<div class="rate-card"><div class="rate-details"><h3>25 Additional Photos</h3></div><div class="rate-price">₱900</div></div>
+<div class="rate-card"><div class="rate-details"><h3>50 Additional Photos</h3></div><div class="rate-price">₱1,600</div></div>
+<div class="rate-card"><div class="rate-details"><h3>100 Additional Photos</h3><p>Best value for more shots</p></div><div class="rate-price">₱3,000</div></div>
 </div>
 <div class="rate-note">
 <h3>Important Note</h3>
@@ -380,14 +397,12 @@ footer {
 </section>
 <section id="fees">
 <div class="eyebrow">03 / Booking</div>
-<h2>Fees &amp; Late Bookings</h2>
+<h2>Booking Fees</h2>
 <div class="rate-grid">
 <div class="rate-card"><div class="rate-details"><h3>Ticket Fees</h3><p>Ticket costs are shared among booked clients when applicable.</p></div><div class="rate-price custom">Varies per recital</div></div>
 <div class="rate-card"><div class="rate-details"><h3>Reservation Fee</h3><p>Non-refundable and deducted from your total coverage fee.</p></div><div class="rate-price">₱1,000</div></div>
-<div class="rate-card"><div class="rate-details"><h3>Late Booking Fee</h3><p>Bookings made 3–4 days before the recital.</p></div><div class="rate-price">+ ₱500</div></div>
-<div class="rate-card"><div class="rate-details"><h3>Same-Day Booking Fee</h3><p>Bookings made on the day of the recital.</p></div><div class="rate-price">+ ₱1,000</div></div>
 </div>
-<p class="rate-note">Late and same-day booking fees are charged on top of the selected package. All bookings are subject to availability.</p>
+<p class="rate-note">Ticket fees are not included in the listed coverage rates.</p>
 </section>
 <section id="raw">
 <div class="eyebrow">04 / File Requests</div>
@@ -458,5 +473,22 @@ footer {
   }
 </script>
 
+<script>
+(() => {
+ const periods = {early:[0,'More than 1 week before the recital'],advance:[500,'4–7 days before the recital'],regular:[1000,'0–3 days before the recital']};
+ const buttons = document.querySelectorAll('[data-period]');
+ const money = n => '₱'+n.toLocaleString('en-PH');
+ buttons.forEach(button => button.addEventListener('click', () => {
+   const [extra,label] = periods[button.dataset.period];
+   buttons.forEach(b => b.setAttribute('aria-pressed', String(b===button)));
+   document.getElementById('period-label').textContent=label;
+   document.getElementById('period-savings').textContent=extra===1000?'Regular package rates apply.':'Save '+money(1000-extra)+' on any listed package';
+   document.querySelectorAll('[data-base]').forEach(el => {
+     el.querySelector('del').style.display=extra===1000?'none':'block';
+     el.querySelector('span').textContent=money(Number(el.dataset.base)+extra);
+   });
+ }));
+})();
+</script>
 </body>
 </html>
